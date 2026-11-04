@@ -55,7 +55,9 @@ Stranica „Uvoz/izvoz“ radi na lokalnoj kopiji (IndexedDB), pa radi i offline
 
 - [x] Struktura, backend, PWA, offline sinhronizacija, SSE
 - [x] Uvoz (CSV, Excel, JSON) i izvoz (CSV, Excel, PDF, JSON)
-- [ ] **Režim gledanja (view mode):** neprijavljen posetilac vidi statistiku, ali ne može da unosi/briše šuteve ni da uvozi/izvozi
+- [ ] **Režim gledanja (view mode):** neprijavljen posetilac vidi statistiku svih igrača, ali ne može da unosi/briše šuteve ni da uvozi/izvozi (javni endpointi samo za čitanje)
 - [ ] **Mečevi** (pravi ih samo trener): dva ili više učesnika, svako gađa `x` šuteva, pobeđuje ko pogodi više; igra se do `z` pobeda.
-  Nerešeno → nova runda samo za izjednačene igrače sa `y` šuteva (`y < x`); ako je opet nerešeno, runda se ponavlja sa istim `y` dok neko ne pogodi više
+  Nerešeno → nova runda samo za izjednačene igrače (samo oni šutiraju) sa `y` šuteva (`y < x`); ako je opet nerešeno, runda se ponavlja sa istim `y` dok neko ne pogodi više
+  Trener pokreće meč i može da beleži šuteve igračima, ili ih igrači beleže sami. Šutevi iz meča ulaze i u običnu statistiku igrača
+- [ ] **Statistika mečeva:** broj odigranih mečeva, pobeda i poraza, i osvojenih sesija (na serveru i klijentu, isti algoritam i testovi kao `ShotStats`)
 - [ ] EF migracije umesto `EnsureCreated`, refresh tokeni, deploy
