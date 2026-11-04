@@ -1,6 +1,7 @@
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import { SyncBadge } from './components/SyncBadge'
 import { SessionProvider, useAuthState, useSession } from './lib/session'
+import { DataPage } from './pages/DataPage'
 import { LogPage } from './pages/LogPage'
 import { LoginPage } from './pages/LoginPage'
 import { PlayersPage } from './pages/PlayersPage'
@@ -31,6 +32,7 @@ function Shell() {
         <Routes>
           <Route path="/" element={<LogPage />} />
           <Route path="/stats" element={<StatsPage />} />
+          <Route path="/data" element={<DataPage />} />
           {isCoach && <Route path="/players" element={<PlayersPage />} />}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -40,6 +42,7 @@ function Shell() {
           Beleženje
         </NavLink>
         <NavLink to="/stats">Statistika</NavLink>
+        <NavLink to="/data">Uvoz/izvoz</NavLink>
         {isCoach && <NavLink to="/players">Igrači</NavLink>}
       </nav>
     </div>

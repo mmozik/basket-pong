@@ -111,3 +111,7 @@ h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: v
 .form input { padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
 .primary { background: var(--accent); color: #fff; border: 0; padding: 12px; border-radius: 12px; font-weight: 700; }
 .primary:disabled { opacity: .6; }
+
+.data-card { padding: 14px; display: grid; gap: 12px; }
+.format-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.problems { margin: 0; padding-left: 18px; color: var(--miss); font-size: 13px; }

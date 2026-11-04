@@ -43,8 +43,16 @@ Podrazumevani trener (promeni u `appsettings.json` / env): `trener@basketpong.lo
 | GET | `/api/stats/{playerId}?tz=Europe/Belgrade` | igrač za sebe, trener za sve |
 | GET | `/api/events/stream` | prijavljen (SSE) |
 
+## Uvoz / izvoz
+
+Stranica „Uvoz/izvoz“ radi na lokalnoj kopiji (IndexedDB), pa radi i offline. Kod je u `frontend/src/lib/exchange/`; Excel i PDF biblioteke se učitavaju tek kad zatrebaju.
+
+- **Izvoz:** CSV, Excel (listovi „Statistika“ i „Šutevi“), JSON i PDF (samo statistika; bez č/ć/đ jer ugrađeni PDF fontovi nemaju te znake). Trener izvozi izabranog ili sve igrače, igrač sebe.
+- **Uvoz:** CSV (`,` ili `;`), XLSX, JSON. Kolone: `playerEmail` (ili `playerId`), `takenAt` (ISO 8601 ili `dd.MM.yyyy HH:mm`), `result` (pogodak/promašaj, made/miss, 1/0), opciono `id`. Red bez igrača koristi izabranog igrača (trener) ili samog igrača.
+- Uvezeni šutevi se upisuju lokalno kao nesinhronizovani i idu kroz običan `sync/push`, pa server i dalje sam proverava prava. Bez `id` u datoteci id se izvodi iz sadržaja (igrač+vreme+rezultat), pa je ponovni uvoz idempotentan.
+
 ## Status
 
 - [x] Struktura, backend, PWA, offline sinhronizacija, SSE
-- [ ] Uvoz (CSV, Excel, JSON) i izvoz (CSV, Excel, PDF, JSON)
+- [x] Uvoz (CSV, Excel, JSON) i izvoz (CSV, Excel, PDF, JSON)
 - [ ] EF migracije umesto `EnsureCreated`, refresh tokeni, deploy
