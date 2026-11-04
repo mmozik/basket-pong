@@ -115,3 +115,6 @@ h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: v
 .data-card { padding: 14px; display: grid; gap: 12px; }
 .format-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .problems { margin: 0; padding-left: 18px; color: var(--miss); font-size: 13px; }
+.topbar a.link { text-decoration: none; font-size: 14px; }
+.topbar .muted + .link { margin-left: 12px; }
+.login .back { color: var(--muted); font-size: 14px; margin-top: 8px; }

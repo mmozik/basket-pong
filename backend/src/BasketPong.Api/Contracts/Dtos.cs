@@ -29,6 +29,11 @@ public sealed record PushRejection(Guid Id, string Reason);
 
 public sealed record PullResponse(IReadOnlyList<ShotDto> Shots, long Cursor, bool HasMore);
 
+/// <summary>View mode: what an anonymous visitor may see.</summary>
+public sealed record PublicPlayerDto(Guid Id, string DisplayName);
+public sealed record PublicShotDto(DateTimeOffset TakenAt, bool IsMade);
+public sealed record PublicShotsResponse(Guid PlayerId, IReadOnlyList<PublicShotDto> Shots);
+
 public sealed record StatsResponse(Guid PlayerId, ShotSummary Total, IReadOnlyList<DailySummary> Days);
 
 public static class Mapping

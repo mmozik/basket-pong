@@ -4,12 +4,21 @@ import { SessionProvider, useAuthState, useSession } from './lib/session'
 import { DataPage } from './pages/DataPage'
 import { LogPage } from './pages/LogPage'
 import { LoginPage } from './pages/LoginPage'
+import { ViewerPage } from './pages/ViewerPage'
 import { PlayersPage } from './pages/PlayersPage'
 import { StatsPage } from './pages/StatsPage'
 
 export default function App() {
   const { user, signedIn, signedOut } = useAuthState()
-  if (!user) return <LoginPage onSignedIn={signedIn} />
+  if (!user) {
+    // View mode: without logging in everything is read-only; /login leads to the sign-in form.
+    return (
+      <Routes>
+        <Route path="/login" element={<LoginPage onSignedIn={signedIn} />} />
+        <Route path="*" element={<ViewerPage />} />
+      </Routes>
+    )
+  }
   return (
     <SessionProvider key={user.id} user={user} onLogout={signedOut}>
       <Shell />

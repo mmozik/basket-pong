@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
 import type { AuthResponse } from '../lib/types'
 
@@ -67,6 +68,7 @@ export function LoginPage({ onSignedIn }: { onSignedIn: (a: AuthResponse) => voi
           {busy ? '…' : mode === 'login' ? 'Prijavi se' : 'Napravi nalog'}
         </button>
       </form>
+      <Link className="back" to="/">← Samo pregled statistike</Link>
     </main>
   )
 }

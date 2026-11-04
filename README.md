@@ -42,6 +42,12 @@ Podrazumevani trener (promeni u `appsettings.json` / env): `trener@basketpong.lo
 | GET | `/api/sync/pull?since=&limit=&playerId=` | prijavljen |
 | GET | `/api/stats/{playerId}?tz=Europe/Belgrade` | igrač za sebe, trener za sve |
 | GET | `/api/events/stream` | prijavljen (SSE) |
+| GET | `/api/public/players` | svi (samo ime, bez emaila) |
+| GET | `/api/public/players/{playerId}/shots` | svi (samo vreme i pogodak/promašaj, bez obrisanih) |
+
+## Režim gledanja
+
+Ko samo otvori aplikaciju (bez prijave) vidi statistiku svih igrača i bira igrača iz liste; osvežava se na 30 s i kad se tab vrati u fokus. Nema beleženja, brisanja, uvoza ni izvoza, a pisanje na serveru i dalje traži prijavu. „Prijava" vodi na `/login`. Statistika se računa na klijentu istim `stats.ts`. Javni endpointi nemaju ograničenje broja zahteva; razmotri rate limiting pre deploya.
 
 ## Uvoz / izvoz
 
@@ -55,7 +61,7 @@ Stranica „Uvoz/izvoz“ radi na lokalnoj kopiji (IndexedDB), pa radi i offline
 
 - [x] Struktura, backend, PWA, offline sinhronizacija, SSE
 - [x] Uvoz (CSV, Excel, JSON) i izvoz (CSV, Excel, PDF, JSON)
-- [ ] **Režim gledanja (view mode):** neprijavljen posetilac vidi statistiku svih igrača, ali ne može da unosi/briše šuteve ni da uvozi/izvozi (javni endpointi samo za čitanje)
+- [x] **Režim gledanja (view mode):** neprijavljen posetilac vidi statistiku svih igrača, ali ne može da unosi/briše šuteve ni da uvozi/izvozi (javni endpointi samo za čitanje)
 - [ ] **Mečevi** (pravi ih samo trener): dva ili više učesnika, svako gađa `x` šuteva, pobeđuje ko pogodi više; igra se do `z` pobeda.
   Nerešeno → nova runda samo za izjednačene igrače (samo oni šutiraju) sa `y` šuteva (`y < x`); ako je opet nerešeno, runda se ponavlja sa istim `y` dok neko ne pogodi više
   Trener pokreće meč i može da beleži šuteve igračima, ili ih igrači beleže sami. Šutevi iz meča ulaze i u običnu statistiku igrača

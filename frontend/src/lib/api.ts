@@ -1,4 +1,4 @@
-import type { AuthResponse, PullResponse, PushResult, User } from './types'
+import type { AuthResponse, PublicPlayer, PublicShotsResponse, PullResponse, PushResult, User } from './types'
 
 export const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? ''
 
@@ -70,5 +70,7 @@ export const api = {
     post<User>('/api/players', { email, password, displayName }),
   push: (shots: unknown[]) => post<PushResult>('/api/sync/push', { shots }),
   pull: (since: number) => request<PullResponse>(`/api/sync/pull?since=${since}&limit=1000`),
+  publicPlayers: () => request<PublicPlayer[]>('/api/public/players'),
+  publicShots: (playerId: string) => request<PublicShotsResponse>(`/api/public/players/${playerId}/shots`),
   eventsUrl: () => `${API_BASE}/api/events/stream?access_token=${encodeURIComponent(session.token ?? '')}`,
 }

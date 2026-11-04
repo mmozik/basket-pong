@@ -52,3 +52,14 @@ export interface PushResult {
   accepted: string[]
   rejected: { id: string; reason: string }[]
 }
+
+/** View mode (no login): what the server exposes publicly. */
+export interface PublicPlayer {
+  id: string
+  displayName: string
+}
+
+export interface PublicShotsResponse {
+  playerId: string
+  shots: { takenAt: string; isMade: boolean }[]
+}

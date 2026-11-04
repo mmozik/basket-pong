@@ -70,6 +70,7 @@ app.MapAuthEndpoints();
 app.MapUserEndpoints();
 app.MapSyncEndpoints();
 app.MapStatsEndpoints();
+app.MapPublicEndpoints();
 app.MapEventsEndpoints();
 
 await DbSeeder.InitializeAsync(app.Services);
