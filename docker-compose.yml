@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: basketpong
+      POSTGRES_USER: basketpong
+      POSTGRES_PASSWORD: basketpong
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U basketpong"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      ConnectionStrings__Default: Host=db;Port=5432;Database=basketpong;Username=basketpong;Password=basketpong
+      Jwt__Key: ${JWT_KEY:-CHANGE-ME-dev-only-key-at-least-32-bytes-long!!}
+      Cors__Origins__0: http://localhost:5173
+    ports: ["5080:8080"]
+
+volumes:
+  pgdata:

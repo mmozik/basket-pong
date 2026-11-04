@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BasketPong.Api/BasketPong.Api.csproj" />
+    <Project Path="src/BasketPong.Domain/BasketPong.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BasketPong.Tests/BasketPong.Tests.csproj" />
+  </Folder>
+</Solution>
