@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\BasketPong.Domain\BasketPong.Domain.csproj" />
+    <ProjectReference Include="..\BasketPong.Domain\BasketPong.Domain.csproj" />
   </ItemGroup>
 
 </Project>

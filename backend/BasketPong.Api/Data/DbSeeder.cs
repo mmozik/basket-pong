@@ -13,8 +13,7 @@ public static class DbSeeder
         var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
         var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
 
-        // TODO: switch to EF migrations (dotnet ef migrations add Initial) once the schema settles.
-        await db.Database.EnsureCreatedAsync();
+        await db.Database.MigrateAsync();
 
         if (await db.Users.AnyAsync(u => u.Role == UserRole.Coach)) return;
 

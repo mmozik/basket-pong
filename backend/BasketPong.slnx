@@ -5,7 +5,7 @@
     <File Path="../Dockerfile" />
     <File Path="../README.md" />
   </Folder>
-  <Project Path="src/BasketPong.Api/BasketPong.Api.csproj" />
-  <Project Path="src/BasketPong.Domain/BasketPong.Domain.csproj" />
-  <Project Path="tests/BasketPong.Tests/BasketPong.Tests.csproj" />
+  <Project Path="BasketPong.Api/BasketPong.Api.csproj" />
+  <Project Path="BasketPong.Domain/BasketPong.Domain.csproj" />
+  <Project Path="BasketPong.Tests/BasketPong.Tests.csproj" />
 </Solution>
