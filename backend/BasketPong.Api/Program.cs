@@ -72,6 +72,8 @@ app.MapSyncEndpoints();
 app.MapStatsEndpoints();
 app.MapEventsEndpoints();
 
+app.MapFallbackToFile("index.html");
+
 await DbSeeder.InitializeAsync(app.Services);
 
 app.Run();
