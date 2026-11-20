@@ -72,6 +72,7 @@ app.MapSyncEndpoints();
 app.MapStatsEndpoints();
 app.MapEventsEndpoints();
 
+app.MapFallback("/api/{**rest}", () => Results.NotFound());
 app.MapFallbackToFile("index.html");
 
 await DbSeeder.InitializeAsync(app.Services);
