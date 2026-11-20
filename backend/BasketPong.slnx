@@ -1,9 +1,11 @@
 <Solution>
-  <Folder Name="/src/">
-    <Project Path="src/BasketPong.Api/BasketPong.Api.csproj" />
-    <Project Path="src/BasketPong.Domain/BasketPong.Domain.csproj" />
+  <Folder Name="/Config/">
+    <File Path="../.gitignore" />
+    <File Path="../docker-compose.yml" />
+    <File Path="../Dockerfile" />
+    <File Path="../README.md" />
   </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/BasketPong.Tests/BasketPong.Tests.csproj" />
-  </Folder>
+  <Project Path="src/BasketPong.Api/BasketPong.Api.csproj" />
+  <Project Path="src/BasketPong.Domain/BasketPong.Domain.csproj" />
+  <Project Path="tests/BasketPong.Tests/BasketPong.Tests.csproj" />
 </Solution>
